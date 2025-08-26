@@ -3,15 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="testCases.testCases_EndofDayScreen">
+      <class name="testCases.testCases_SalesSummary">
         <methods>
-          <include name="tearDown"/>
+          <include name="CheckUI"/>
           <include name="SetUp"/>
+          <include name="tearDown"/>
           <include name="init"/>
-          <include name="invalidPin"/>
-          <include name="validPin"/>
         </methods>
-      </class> <!-- testCases.testCases_EndofDayScreen -->
+      </class> <!-- testCases.testCases_SalesSummary -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

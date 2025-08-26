@@ -116,7 +116,7 @@ public class homeScreen extends waitHelper {
 	}
 	
 	public String callSupportBtnText() {
-		return callSupportBtn.getText();
+		return callSupportBtn.getAttribute("text");
 	}
 	public boolean callSupportBtnDisplay() {
 		return callSupportBtn.isDisplayed();

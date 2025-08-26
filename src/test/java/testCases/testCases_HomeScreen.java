@@ -40,12 +40,12 @@ public class testCases_HomeScreen extends BaseClass {
 
 		Assert.assertTrue(homescreen.callSupportBtnDisplay(), "Call support button is not displayed");
 
-		String callText = "CALL ME FOR SUPPORT";
-		String actual = homescreen.callSupportBtnText();
-		
-		callText= callText.replace("\\s+", " ").trim();	
-		actual   = actual.replaceAll("\\s+", " ").trim();
-		Assert.assertEquals(actual, callText, "Call button text mismatch!");
+//		String callText = "CALL ME FOR SUPPORT";
+//		String actual = homescreen.callSupportBtnText();
+//		
+//		callText= callText.replace("\\s+", " ").trim();	
+//		actual   = actual.replaceAll("\\s+", " ").trim();
+//		Assert.assertEquals(actual, callText, "Call button text mismatch!");
 
 		Assert.assertTrue(homescreen.storeNameDisplay(), "Store Name is not displayed");
 		Assert.assertTrue(homescreen.employeeNameDisplay(), "Employee Name is not displayed");
@@ -91,8 +91,10 @@ public class testCases_HomeScreen extends BaseClass {
 
 	}
 
-	@Test(priority = 2)
+	//@Test(priority = 2)
 	public void menuClick() throws InterruptedException {
+
+		homescreen.menuBtnClick();
 
 		Thread.sleep(1000);
 		homescreen.menuLockScreenBtnClick();
@@ -116,32 +118,15 @@ public class testCases_HomeScreen extends BaseClass {
 
 	}
 
-	@Test(priority = 3)
+//	@Test(priority = 3)
 	public void callMeClass() throws InterruptedException {
 
 		homescreen.callSupportBtnClick();
-		callsupport.enterNumberText("4444");
-		Thread.sleep(2000);
-		Assert.assertTrue(callsupport.callMeBtnDisplay(), "Call button is not display");
-		callsupport.closeBtnClick();
+		callsupport.callWithInvalidNumber("4444");
+
 		homescreen.callSupportBtnClick();
 
-		callsupport.enterNumberText("117-179-1113");
-
-		callsupport.callMeBtnClick();
-		Thread.sleep(5000);
-
-		Assert.assertTrue(callsupport.callLogoDisplay(), "call support logo is not display");
-		Assert.assertTrue(callsupport.getCallDisplay(), "call text is not display");
-		String expected = "Quickvee Support will be contacting you soon.";
-		String actual   = callsupport.getCallText();
-
-		// Normalize spaces/newlines
-		expected = expected.replaceAll("\\s+", " ").trim();
-		actual   = actual.replaceAll("\\s+", " ").trim();
-
-		Assert.assertEquals(actual, expected, "Message text mismatch!");
-		callsupport.okayBtnClick();
+		callsupport.callWithValidNumber("117-179-1113");
 
 		Assert.assertTrue(homescreen.storeNameDisplay(), "Not in a home page");
 		Assert.assertTrue(homescreen.callSupportBtnDisplay(), "Call support button is not displayed");

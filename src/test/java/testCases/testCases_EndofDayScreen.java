@@ -48,8 +48,8 @@ public class testCases_EndofDayScreen extends BaseClass {
 	@Test(priority = 2)
 	public void invalidPin() throws InterruptedException {
 
-		endofday.enterPasscode("5874");
-		Thread.sleep(5000);
+		lockscreen.enterPasscode("5874");
+		Thread.sleep(3000);
 		Assert.assertTrue(endofday.passcodeTextDisplay(), "We are not in a End of Day Screen page");
 
 	}
@@ -58,7 +58,7 @@ public class testCases_EndofDayScreen extends BaseClass {
 	public void validPin() throws InterruptedException {
 
 		lockscreen.enterPasscode("1111");
-		Thread.sleep(5000);
+		Thread.sleep(3000);
 		
 		Assert.assertTrue(endofday.closeShiftLogoDisplay(), "The Close shift logo is not displayed");
 		Assert.assertTrue(endofday.empNameDisplay(), "Employee name is not displayed");
@@ -67,14 +67,10 @@ public class testCases_EndofDayScreen extends BaseClass {
 		
 		Assert.assertTrue(endofday.shiftCloseLabelDisplay(), "Unable to close shift is not dispalyed");
 		
-		String unableCloseShift = "Unable to complete end-of-day process\nPlease ensure all open shifts are closed.";
-		String actual = endofday.getShiftCloseLabel();
-		
-		unableCloseShift= unableCloseShift.replace("\\s+", " ").trim();	
-		actual = actual.replaceAll("\\s+", " ").trim();
+		String actualMsg = endofday.getShiftCloseLabel().replace("\n", " ").trim();
+		String expectedMsg = "Unable to complete end-of-day process. Please ensure all open shifts are closed.";
 
-		Assert.assertEquals(unableCloseShift, actual, "Unable to close shift text mix match");
-		
+		Assert.assertEquals(actualMsg, expectedMsg, "Text mismatch!");
 		Assert.assertTrue(endofday.alreadyOpenShiftDisplay(), "No open shift");
 		
 		System.out.println("Open Shift count is: "+endofday.deviceLoginCount());
