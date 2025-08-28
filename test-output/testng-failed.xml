@@ -5,9 +5,9 @@
     <classes>
       <class name="testCases.testCases_SalesSummary">
         <methods>
-          <include name="CheckUI"/>
-          <include name="SetUp"/>
+          <include name="startDateValidation"/>
           <include name="tearDown"/>
+          <include name="SetUp"/>
           <include name="init"/>
         </methods>
       </class> <!-- testCases.testCases_SalesSummary -->

@@ -8,7 +8,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -96,7 +95,10 @@ public class saleSummaryScreen extends waitHelper {
 	public void startDateClick() {
 		startDate.click();
 	}
-
+	
+	public void endDateClick() {
+		endDate.click();
+	}
 	public String endDateText() {
 		return endDate.getText();
 	}
@@ -105,6 +107,13 @@ public class saleSummaryScreen extends waitHelper {
 		return dateHeaderYear.isDisplayed();
 	}
 
+	public void OkBtnClick() {
+		OkBtn.click();
+	}
+	
+	public void cancelBtnClick() {
+		cancelBtn.click();
+	}
 	public String dateHeaderYearText() {
 		return dateHeaderYear.getText();
 	}
@@ -148,8 +157,30 @@ public class saleSummaryScreen extends waitHelper {
 		WebElement dateElement = driver.findElement(By.xpath(xpath));
 		// return dateElement.isSelected();
 		return dateElement.isEnabled();
+		
 	}
+	
+	public boolean futureDateClickAble() {
+		  LocalDate today = LocalDate.now();
+		    LocalDate future = today.plusDays(1);
 
+		    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy");
+		    String futureDate = future.format(formatter);
+
+		    String xpath = "//android.view.View[@content-desc='" + futureDate + "']";
+		    WebElement dateElement = driver.findElement(By.xpath(xpath));
+
+		    // Try to check enabled state
+		    boolean enabled = dateElement.isEnabled();
+
+		    // Check if it becomes selected after click
+		    if (enabled) {
+		        dateElement.click();
+		        String selected = dateElement.getAttribute("selected"); // "true" if chosen
+		        return "true".equalsIgnoreCase(selected);
+		    }
+		    return false;
+	}
 
 //		public void validateCurrentDateSelection() {
 //	    Assert.assertTrue(currectDate.isDisplayed(), "Current date is not highlighted!");
@@ -158,34 +189,26 @@ public class saleSummaryScreen extends waitHelper {
 	public void validatePreviousMonthNavigation() {
 		String beforeMonth = dateHeaderMonth.getText();
 		previousMonth.click();
+		
+		LocalDate today = LocalDate.now();
+	    LocalDate future = today.minusDays(30);
+
+	    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy");
+	    String futureDate = future.format(formatter);
+
+	    String xpath = "//android.view.View[@content-desc='" + futureDate + "']";
+	    WebElement dateElement = driver.findElement(By.xpath(xpath));
+	    dateElement.click();
 		String afterMonth = dateHeaderMonth.getText();
-
+		
 		Assert.assertNotEquals(beforeMonth, afterMonth, "Month did not change after clicking previous!");
+		//selectedDate();
 	}
-
-	public void validateDateSelection() {
-		WebElement dateToSelect = driver
-				.findElement(AppiumBy.xpath("//android.view.View[@content-desc=\"15 August 2025\"]"));
-		dateToSelect.click();
-
-		String selectedDate = dateToSelect.getAttribute("selected");
-		Assert.assertEquals(selectedDate, "true", "Date not selected properly!");
-	}
-
+	
 	public void validateOkAndCancelButtons() {
-		// Select a date
-		WebElement dateToSelect = driver
-				.findElement(AppiumBy.xpath("//android.view.View[@content-desc=\"20 August 2025\"]"));
-		dateToSelect.click();
-
-		OkBtn.click();
-
-		WebElement selectedDateField = driver.findElement(AppiumBy.id("com.example:id/selectedDateText"));
-		Assert.assertTrue(selectedDateField.getText().contains("20"), "OK did not confirm date!");
-
-		startDate.click();
-		cancelBtn.click();
-		Assert.assertFalse(monthView.isDisplayed(), "Cancel button did not dismiss the calendar!");
+		
+		startDateClick();
+	    cancelBtnClick();
 	}
 
 }

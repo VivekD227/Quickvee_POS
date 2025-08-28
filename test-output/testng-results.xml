@@ -1,64 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-08-26T03:22:47 GMT-07:00" name="Default suite" finished-at="2025-08-26T03:23:04 GMT-07:00" duration-ms="17474">
+  <suite started-at="2025-08-28T03:52:56 GMT-07:00" name="Default suite" finished-at="2025-08-28T03:53:27 GMT-07:00" duration-ms="31177">
     <groups>
     </groups>
-    <test started-at="2025-08-26T03:22:47 GMT-07:00" name="Default test" finished-at="2025-08-26T03:23:04 GMT-07:00" duration-ms="17474">
+    <test started-at="2025-08-28T03:52:56 GMT-07:00" name="Default test" finished-at="2025-08-28T03:53:27 GMT-07:00" duration-ms="31177">
       <class name="testCases.testCases_SalesSummary">
-        <test-method is-config="true" signature="SetUp()[pri:0, instance:testCases.testCases_SalesSummary@dd05255]" started-at="2025-08-26T03:22:47 GMT-07:00" name="SetUp" finished-at="2025-08-26T03:22:51 GMT-07:00" duration-ms="4192" status="PASS">
+        <test-method is-config="true" signature="SetUp()[pri:0, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:52:56 GMT-07:00" name="SetUp" finished-at="2025-08-28T03:53:04 GMT-07:00" duration-ms="8270" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- SetUp -->
-        <test-method is-config="true" signature="init()[pri:0, instance:testCases.testCases_SalesSummary@dd05255]" started-at="2025-08-26T03:22:51 GMT-07:00" name="init" finished-at="2025-08-26T03:22:51 GMT-07:00" duration-ms="460" status="PASS">
+        <test-method is-config="true" signature="init()[pri:0, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:05 GMT-07:00" name="init" finished-at="2025-08-28T03:53:06 GMT-07:00" duration-ms="1814" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- init -->
-        <test-method signature="CheckUI()[pri:1, instance:testCases.testCases_SalesSummary@dd05255]" started-at="2025-08-26T03:22:51 GMT-07:00" name="CheckUI" finished-at="2025-08-26T03:23:01 GMT-07:00" duration-ms="9627" status="FAIL">
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[Future date is clickable expected [true] but found [false]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: Future date is clickable expected [true] but found [false]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1590)
-at org.testng.Assert.assertTrue(Assert.java:57)
-at testCases.testCases_SalesSummary.CheckUI(testCases_SalesSummary.java:59)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-at org.testng.TestRunner.privateRun(TestRunner.java:741)
-at org.testng.TestRunner.run(TestRunner.java:616)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
+        <test-method signature="CheckUI()[pri:1, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:06 GMT-07:00" name="CheckUI" finished-at="2025-08-28T03:53:14 GMT-07:00" duration-ms="7367" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- CheckUI -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.testCases_SalesSummary@dd05255]" started-at="2025-08-26T03:23:01 GMT-07:00" name="tearDown" finished-at="2025-08-26T03:23:04 GMT-07:00" duration-ms="3154" status="PASS">
+        <test-method is-config="true" signature="init()[pri:0, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:14 GMT-07:00" name="init" finished-at="2025-08-28T03:53:14 GMT-07:00" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- init -->
+        <test-method signature="startDateValidation()[pri:2, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:14 GMT-07:00" name="startDateValidation" finished-at="2025-08-28T03:53:23 GMT-07:00" duration-ms="8998" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startDateValidation -->
+        <test-method is-config="true" signature="init()[pri:0, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:23 GMT-07:00" name="init" finished-at="2025-08-28T03:53:23 GMT-07:00" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- init -->
+        <test-method signature="endDateValidation()[pri:3, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:23 GMT-07:00" name="endDateValidation" finished-at="2025-08-28T03:53:24 GMT-07:00" duration-ms="1446" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- endDateValidation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.testCases_SalesSummary@2f4948e4]" started-at="2025-08-28T03:53:24 GMT-07:00" name="tearDown" finished-at="2025-08-28T03:53:27 GMT-07:00" duration-ms="3202" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->

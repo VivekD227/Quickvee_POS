@@ -59,6 +59,7 @@ public class BaseClass {
 	            System.out.println("App already closed: " + e.getMessage());
 	        }
 	        Thread.sleep(2000);
+	        
 	        driver.quit();  // end Appium session
 	    }
 	    if (service != null) {
